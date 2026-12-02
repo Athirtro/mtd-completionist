@@ -190,6 +190,7 @@ function renderizarLista(arbol) {
   estado.detallesPersonaje.clear();
   elementos.lista.querySelectorAll("details.grupo-personaje").forEach((detalle) => {
     estado.detallesPersonaje.set(detalle.dataset.personaje, detalle);
+    detalle.addEventListener("toggle", actualizarBotonExpandir);
   });
 
   actualizarBotonExpandir();
@@ -199,7 +200,6 @@ function renderizarLista(arbol) {
 
 function configurarBotones() {
   elementos.lista.addEventListener("change", alCambiarCasilla);
-  elementos.lista.addEventListener("toggle", actualizarBotonExpandir, true);
 
   elementos.botonExpandir.addEventListener("click", () => {
     const detalles = Array.from(

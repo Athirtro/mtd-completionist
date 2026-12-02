@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import logica
 from almacen import Almacen
@@ -122,6 +123,19 @@ class TestApi(unittest.TestCase):
             json.loads(self.ruta.read_text(encoding="utf-8"))["completadas"]
         )
         self.assertEqual(guardadas, {valida, "Hina|Escopeta|Templo|15"})
+
+    def test_si_falla_el_guardado_el_progreso_no_cambia(self):
+        api = self.crear_api()
+        clave = "Shana|Revolver|Bosque|0"
+
+        with mock.patch.object(
+            api._almacen, "guardar", return_value=(False, "No hay permisos")
+        ):
+            respuesta = api.marcar(clave, True)
+
+        self.assertFalse(respuesta["ok"])
+        self.assertEqual(respuesta["error"], "No hay permisos")
+        self.assertEqual(api.obtener_estado()["completadas"], 0)
 
     def test_reintentar_guardado(self):
         respuesta = self.crear_api().reintentar_guardado()
