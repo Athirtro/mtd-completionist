@@ -1,0 +1,16 @@
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Progreso personal del usuario (se crea al abrir la app)
+progreso.json
+progreso.json.tmp
+progreso.json.dañado-*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
