@@ -1,0 +1,57 @@
+name: Compilar ejecutable de Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller pillow
+
+      - name: Ejecutar las pruebas
+        run: python -m unittest discover -s tests -v
+
+      - name: Crear el ejecutable
+        run: pyinstaller --noconfirm MTD-Completionist.spec
+
+      - name: Comprobar el ejecutable
+        shell: pwsh
+        run: |
+          if (!(Test-Path "dist/MTD-Completionist.exe")) {
+            throw "No se generó dist/MTD-Completionist.exe"
+          }
+          Get-Item "dist/MTD-Completionist.exe" | Format-List Name, Length
+          (Get-FileHash "dist/MTD-Completionist.exe" -Algorithm SHA256).Hash
+
+      - name: Guardar el ejecutable como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: MTD-Completionist-windows
+          path: dist/MTD-Completionist.exe
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Adjuntarlo a la versión de GitHub
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/MTD-Completionist.exe

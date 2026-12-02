@@ -1,5 +1,7 @@
 # 20 Minutes Till Dawn — Registro de progreso
 
+<img src="assets/icono.png" alt="Icono de la aplicación" width="88" align="right" />
+
 Aplicación de escritorio sencilla para llevar el avance en
 **20 Minutes Till Dawn**. La meta es completar al menos una partida con cada
 combinación de **personaje × arma × mapa × dificultad**.
@@ -7,7 +9,26 @@ combinación de **personaje × arma × mapa × dificultad**.
 La aplicación genera automáticamente las **6.864 combinaciones** (13 personajes,
 11 armas, 3 mapas y dificultades de 0 a 15) y guarda cada cambio al instante.
 
-## Requisitos
+## Ejecutable para Windows (sin instalar Python)
+
+1. Descarga **`MTD-Completionist.exe`** desde
+   [Releases](https://github.com/Athirtro/mtd-completionist/releases) o desde la
+   carpeta `Descargas` de este equipo.
+2. Coloca el `.exe` en una carpeta donde puedas escribir, por ejemplo
+   `Descargas` o `Documentos`.
+3. Haz doble clic en **`MTD-Completionist.exe`**. No hace falta tener Python
+   instalado.
+
+El archivo `progreso.json` se crea **junto al .exe** y se carga al volver a
+abrir la aplicación.
+
+El ejecutable no está firmado digitalmente, así que es posible que Windows
+SmartScreen muestre un aviso la primera vez. Pulsa **«Más información»** y luego
+**«Ejecutar de todas formas»**. También necesitas WebView2, que viene incluido en
+Windows 10 y 11 actualizados; si falta, puedes instalarlo desde
+[microsoft.com/edge/webview2](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+## Requisitos para ejecutar desde el código
 
 - Python 3.9 o superior.
 - [pywebview](https://pywebview.flowrl.com/) (se instala con `pip`).
@@ -120,6 +141,23 @@ Los registros guardados que ya no correspondan a ninguna combinación actual se
 ignoran al calcular el avance y se descartan en el siguiente guardado. La app
 avisa de cuántos registros obsoletos encontró.
 
+## Compilar el ejecutable de Windows
+
+El repositorio incluye `MTD-Completionist.spec` y el flujo
+`.github/workflows/build-windows.yml`, que compila y publica el `.exe` como
+artefacto descargable.
+
+Para compilarlo en un Windows con Python instalado:
+
+```powershell
+py -m pip install -r requirements.txt pyinstaller
+pyinstaller --noconfirm MTD-Completionist.spec
+```
+
+El resultado queda en `dist\MTD-Completionist.exe`. Es un archivo único que
+incluye Python, pywebview y la interfaz; no necesita instalar dependencias en el
+equipo de destino.
+
 ## Pruebas
 
 Desde la carpeta del proyecto:
@@ -151,10 +189,15 @@ mtd-completionist/
 │   ├── index.html      # Interfaz con Bootstrap
 │   ├── app.js          # Lógica de la vista (JavaScript vanilla)
 │   └── estilos.css     # Estilos propios y accesibilidad
+├── assets/
+│   └── icono.ico       # Icono del ejecutable y de la ventana
 ├── tests/
 │   ├── test_logica.py
 │   ├── test_almacen.py
 │   └── test_api.py
+├── .github/workflows/
+│   └── build-windows.yml  # Compilación automática del .exe
+├── MTD-Completionist.spec # Configuración de PyInstaller
 ├── requirements.txt
 └── README.md
 ```

@@ -6,6 +6,10 @@ __pycache__/
 .venv/
 venv/
 
+# Compilación con PyInstaller
+build/
+dist/
+
 # Progreso personal del usuario (se crea al abrir la app)
 progreso.json
 progreso.json.tmp
