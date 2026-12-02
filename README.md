@@ -12,8 +12,9 @@ La aplicación genera automáticamente las **6.864 combinaciones** (13 personaje
 ## Ejecutable para Windows (sin instalar Python)
 
 1. Descarga **`MTD-Completionist.exe`** desde
-   [Releases](https://github.com/Athirtro/mtd-completionist/releases) o desde la
-   carpeta `Descargas` de este equipo.
+   [Releases](https://github.com/Athirtro/mtd-completionist/releases/latest) o
+   desde la carpeta donde lo hayas guardado. También puedes usar la
+   [descarga directa](https://github.com/Athirtro/mtd-completionist/releases/latest/download/MTD-Completionist.exe).
 2. Coloca el `.exe` en una carpeta donde puedas escribir, por ejemplo
    `Descargas` o `Documentos`.
 3. Haz doble clic en **`MTD-Completionist.exe`**. No hace falta tener Python
